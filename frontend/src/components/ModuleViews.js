@@ -190,21 +190,23 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
             <div className="text-sm font-semibold text-white">
               Lesson {attLesson} · 09:20 - 10:15
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setAttStatus(Object.fromEntries(SCHOLARS_T12.map((s) => [s.id, 'P'])))}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#221115] border border-[#361c21] text-xs text-[#e4cdd0] hover:text-white"
-              >
-                <Check className="w-3.5 h-3.5" />
-                <span>Mark all present</span>
-              </button>
-              <button
-                onClick={() => setAttSaved(true)}
-                className="px-4 py-1.5 rounded-lg bg-[#a41d24] hover:bg-[#b8232b] text-xs font-semibold text-white"
-              >
-                {attSaved ? 'Saved!' : 'Save attendance for lesson 3'}
-              </button>
-            </div>
+            {['teacher', 'administrator', 'vice_principal'].includes(user.role) && (
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setAttStatus(Object.fromEntries(SCHOLARS_T12.map((s) => [s.id, 'P'])))}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#221115] border border-[#361c21] text-xs text-[#e4cdd0] hover:text-white"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  <span>Mark all present</span>
+                </button>
+                <button
+                  onClick={() => setAttSaved(true)}
+                  className="px-4 py-1.5 rounded-lg bg-[#a41d24] hover:bg-[#b8232b] text-xs font-semibold text-white"
+                >
+                  {attSaved ? 'Saved!' : 'Save attendance for lesson 3'}
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="overflow-x-auto">
@@ -338,17 +340,21 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                     <td className="py-2.5 pr-3 text-[#a68589]">{s.id}</td>
                     <td className="py-2.5 pr-4 font-medium text-white">{s.name}</td>
                     <td className="py-2.5 pr-4">
-                      <input
-                        type="number"
-                        min={0}
-                        max={100}
-                        value={marks[s.id]}
-                        onChange={(e) => {
-                          setMarks((prev) => ({ ...prev, [s.id]: e.target.value }));
-                          setMarksSaved(false);
-                        }}
-                        className="w-20 px-2.5 py-1 rounded bg-[#12090b] border border-[#361c21] text-white text-xs"
-                      />
+                      {['teacher', 'administrator'].includes(user.role) ? (
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={marks[s.id]}
+                          onChange={(e) => {
+                            setMarks((prev) => ({ ...prev, [s.id]: e.target.value }));
+                            setMarksSaved(false);
+                          }}
+                          className="w-20 px-2.5 py-1 rounded bg-[#12090b] border border-[#361c21] text-white text-xs"
+                        />
+                      ) : (
+                        <span className="text-white font-semibold">{marks[s.id]} / 100</span>
+                      )}
                     </td>
                     <td className="py-2.5 text-right text-[#e4cdd0]">{marks[s.id]}%</td>
                   </tr>
@@ -356,12 +362,14 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
               </tbody>
             </table>
           </div>
-          <button
-            onClick={() => setMarksSaved(true)}
-            className="px-5 py-2 rounded-lg bg-[#a41d24] hover:bg-[#b8232b] text-white text-xs font-semibold"
-          >
-            {marksSaved ? 'Marks saved!' : 'Save marks'}
-          </button>
+          {['teacher', 'administrator'].includes(user.role) && (
+            <button
+              onClick={() => setMarksSaved(true)}
+              className="px-5 py-2 rounded-lg bg-[#a41d24] hover:bg-[#b8232b] text-white text-xs font-semibold"
+            >
+              {marksSaved ? 'Marks saved!' : 'Save marks'}
+            </button>
+          )}
         </div>
       )}
 
@@ -505,6 +513,13 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                     <Download className="w-3.5 h-3.5" />
                     <span>Download</span>
                   </button>
+                  {user.role === 'student' && (
+                    <label className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#9b1c22] hover:bg-[#b8232b] text-white text-xs cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>Upload Work</span>
+                      <input type="file" className="hidden" onChange={() => alert(`Homework uploaded for ${hw.subject}!`)} />
+                    </label>
+                  )}
                 </div>
               </div>
             ))}
