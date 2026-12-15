@@ -59,7 +59,7 @@ export default function LoginPage({ onLogin, lang, onToggleLang }) {
       {/* Left Branding Panel */}
       <div className="bg-[#2d0c11] p-8 sm:p-12 lg:p-16 flex flex-col justify-center border-b lg:border-b-0 lg:border-e border-[#461920]">
         <div className="max-w-md mx-auto lg:mx-0">
-          <img src="/ips-logo.jpg" alt="IPS Logo" className="w-16 h-16 rounded-xl object-contain bg-black/40 p-1 shadow-md mb-6" />
+          <img src="/ips-logo.jpg" alt="IPS Logo" className="w-24 h-24 rounded-2xl object-contain shadow-2xl mb-6 ring-1 ring-[#e8b954]/30" />
           <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-2">
             {lang === 'ar' ? 'مدرسة الرواد الدولية' : 'International Pioneers School'}
           </h1>
@@ -101,7 +101,7 @@ export default function LoginPage({ onLogin, lang, onToggleLang }) {
           <span>{lang === 'ar' ? 'English' : 'العربية'}</span>
         </button>
 
-        <div className="w-full max-w-md mx-auto mt-8 lg:mt-0">
+        <div className="w-full max-w-md mx-auto mt-8 lg:mt-0 rounded-2xl bg-[#1a0d10] border border-[#361c21] p-7 sm:p-8 shadow-2xl">
           <h2 className="text-2xl font-bold text-white mb-1">
             {lang === 'ar' ? 'تسجيل الدخول' : 'Sign in'}
           </h2>
