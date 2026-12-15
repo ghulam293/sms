@@ -47,6 +47,9 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
 
   const [chatInput, setChatInput] = useState('');
   const [chatLog, setChatLog] = useState([]);
+  const [showAddFee, setShowAddFee] = useState(false);
+  const [newFee, setNewFee] = useState({ family: '', amount: 'OMR 500.000', due: '30 Dec 2026', status: 'Unpaid' });
+  const [feeMsg, setFeeMsg] = useState('');
 
   const avgMark = Math.round(
     Object.values(marks).reduce((sum, v) => sum + Number(v || 0), 0) / SCHOLARS_T12.length
@@ -301,6 +304,41 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
             </form>
           )}
 
+          <input
+            id="fee-file-upload"
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) setFeeMsg(`Uploaded fee document: ${f.name}`);
+            }}
+          />
+
+          {feeMsg && (
+            <div className="px-4 py-2.5 rounded-xl bg-[#102e20] border border-[#2bb673]/40 text-xs text-[#2bb673]">
+              {feeMsg}
+            </div>
+          )}
+
+          {showAddFee && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newFee.family.trim()) return;
+                data?.fees?.unshift({ id: `inv${Date.now()}`, ...newFee });
+                setFeeMsg(`Added fee invoice for ${newFee.family}`);
+                setNewFee({ family: '', amount: 'OMR 500.000', due: '30 Dec 2026', status: 'Unpaid' });
+                setShowAddFee(false);
+              }}
+              className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs"
+            >
+              <input required placeholder="Family / Student Name" value={newFee.family} onChange={(e) => setNewFee({ ...newFee, family: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input required placeholder="Amount (e.g. OMR 500.000)" value={newFee.amount} onChange={(e) => setNewFee({ ...newFee, amount: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input placeholder="Due Date" value={newFee.due} onChange={(e) => setNewFee({ ...newFee, due: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#a41d24] text-white font-semibold">Save Fee</button>
+            </form>
+          )}
+
           <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-3">
             <h2 className="text-sm font-semibold text-white">Passes</h2>
             {data?.gatePasses?.map((gp) => (
@@ -418,6 +456,41 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
 
       {tab === 'report-cards' && (
         <div className="space-y-5">
+          <input
+            id="fee-file-upload"
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) setFeeMsg(`Uploaded fee document: ${f.name}`);
+            }}
+          />
+
+          {feeMsg && (
+            <div className="px-4 py-2.5 rounded-xl bg-[#102e20] border border-[#2bb673]/40 text-xs text-[#2bb673]">
+              {feeMsg}
+            </div>
+          )}
+
+          {showAddFee && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newFee.family.trim()) return;
+                data?.fees?.unshift({ id: `inv${Date.now()}`, ...newFee });
+                setFeeMsg(`Added fee invoice for ${newFee.family}`);
+                setNewFee({ family: '', amount: 'OMR 500.000', due: '30 Dec 2026', status: 'Unpaid' });
+                setShowAddFee(false);
+              }}
+              className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs"
+            >
+              <input required placeholder="Family / Student Name" value={newFee.family} onChange={(e) => setNewFee({ ...newFee, family: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input required placeholder="Amount (e.g. OMR 500.000)" value={newFee.amount} onChange={(e) => setNewFee({ ...newFee, amount: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input placeholder="Due Date" value={newFee.due} onChange={(e) => setNewFee({ ...newFee, due: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#a41d24] text-white font-semibold">Save Fee</button>
+            </form>
+          )}
+
           <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-white">Signature progress · Term 1</h2>
@@ -545,6 +618,41 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
                 <Upload className="w-3.5 h-3.5" />
                 <span>Upload</span>
               </button>
+            </form>
+          )}
+
+          <input
+            id="fee-file-upload"
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) setFeeMsg(`Uploaded fee document: ${f.name}`);
+            }}
+          />
+
+          {feeMsg && (
+            <div className="px-4 py-2.5 rounded-xl bg-[#102e20] border border-[#2bb673]/40 text-xs text-[#2bb673]">
+              {feeMsg}
+            </div>
+          )}
+
+          {showAddFee && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newFee.family.trim()) return;
+                data?.fees?.unshift({ id: `inv${Date.now()}`, ...newFee });
+                setFeeMsg(`Added fee invoice for ${newFee.family}`);
+                setNewFee({ family: '', amount: 'OMR 500.000', due: '30 Dec 2026', status: 'Unpaid' });
+                setShowAddFee(false);
+              }}
+              className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs"
+            >
+              <input required placeholder="Family / Student Name" value={newFee.family} onChange={(e) => setNewFee({ ...newFee, family: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input required placeholder="Amount (e.g. OMR 500.000)" value={newFee.amount} onChange={(e) => setNewFee({ ...newFee, amount: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input placeholder="Due Date" value={newFee.due} onChange={(e) => setNewFee({ ...newFee, due: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#a41d24] text-white font-semibold">Save Fee</button>
             </form>
           )}
 
@@ -817,9 +925,15 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
           {['administrator', 'accountant'].includes(user.role) && (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {[
-                { title: 'View Fees', sub: 'View existing fee & invoicing records', icon: Eye, bg: 'bg-[#0284c7]', onClick: () => {} },
-                { title: '+ Add New Fee', sub: 'Register new fee', icon: Plus, bg: 'bg-[#10b981]', onClick: () => {} },
-                { title: 'Upload File', sub: 'Bulk upload records or documents', icon: Upload, bg: 'bg-[#0d9488]', onClick: () => {} },
+                { title: 'View Fees', sub: 'View existing fee & invoicing records', icon: Eye, bg: 'bg-[#0284c7]', onClick: () => setShowAddFee(false) },
+                { title: '+ Add New Fee', sub: 'Register new fee', icon: Plus, bg: 'bg-[#10b981]', onClick: () => setShowAddFee((v) => !v) },
+                {
+                  title: 'Upload File',
+                  sub: 'Bulk upload records or documents',
+                  icon: Upload,
+                  bg: 'bg-[#0d9488]',
+                  onClick: () => document.getElementById('fee-file-upload')?.click(),
+                },
                 {
                   title: 'Download Records',
                   sub: 'Export to CSV / JSON',
@@ -835,7 +949,13 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
                     URL.revokeObjectURL(url);
                   },
                 },
-                { title: 'Delete Records', sub: 'Remove selected records', icon: Trash2, bg: 'bg-[#dc2626]', onClick: () => {} },
+                {
+                  title: 'Delete Records',
+                  sub: 'Remove selected records',
+                  icon: Trash2,
+                  bg: 'bg-[#dc2626]',
+                  onClick: () => setFeeMsg('Select a record below or use Accountant portal to manage invoices.'),
+                },
               ].map((act) => {
                 const Icon = act.icon;
                 return (
@@ -849,6 +969,41 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
                 );
               })}
             </div>
+          )}
+
+          <input
+            id="fee-file-upload"
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) setFeeMsg(`Uploaded fee document: ${f.name}`);
+            }}
+          />
+
+          {feeMsg && (
+            <div className="px-4 py-2.5 rounded-xl bg-[#102e20] border border-[#2bb673]/40 text-xs text-[#2bb673]">
+              {feeMsg}
+            </div>
+          )}
+
+          {showAddFee && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newFee.family.trim()) return;
+                data?.fees?.unshift({ id: `inv${Date.now()}`, ...newFee });
+                setFeeMsg(`Added fee invoice for ${newFee.family}`);
+                setNewFee({ family: '', amount: 'OMR 500.000', due: '30 Dec 2026', status: 'Unpaid' });
+                setShowAddFee(false);
+              }}
+              className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs"
+            >
+              <input required placeholder="Family / Student Name" value={newFee.family} onChange={(e) => setNewFee({ ...newFee, family: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input required placeholder="Amount (e.g. OMR 500.000)" value={newFee.amount} onChange={(e) => setNewFee({ ...newFee, amount: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <input placeholder="Due Date" value={newFee.due} onChange={(e) => setNewFee({ ...newFee, due: e.target.value })} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white" />
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#a41d24] text-white font-semibold">Save Fee</button>
+            </form>
           )}
 
           <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-3">
