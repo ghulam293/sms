@@ -461,7 +461,7 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
 
       {tab === 'homework' && (
         <div className="space-y-5">
-          {user.role !== 'parent' && (
+          {user.role === 'teacher' && (
             <form onSubmit={handlePostHomework} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-4">
               <h2 className="text-sm font-semibold text-white">Upload homework</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
