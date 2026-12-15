@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Menu } from 'lucide-react';
+import { Menu, Palette } from 'lucide-react';
 import LoginPage from './components/LoginPage';
 import Sidebar from './components/Sidebar';
 import DashboardView from './components/DashboardView';
@@ -18,6 +18,7 @@ export default function App() {
   });
   const [token, setToken] = useState(() => localStorage.getItem('ips_token'));
   const [lang, setLang] = useState('en');
+  const [theme, setTheme] = useState('burgundy');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState(null);
@@ -77,7 +78,12 @@ export default function App() {
   }
 
   return (
-    <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen flex bg-[#12090b] text-[#f5ecec]">
+    <div
+      dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      className={`min-h-screen flex text-[#f5ecec] transition-colors ${
+        theme === 'navy' ? 'bg-[#0b1324]' : 'bg-[#12090b]'
+      }`}
+    >
       <Sidebar
         user={user}
         activeTab={activeTab}
@@ -97,7 +103,11 @@ export default function App() {
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="h-14 px-4 sm:px-6 border-b border-[#2b1418] flex items-center justify-between bg-[#12090b] sticky top-0 z-30">
+        <header
+          className={`h-14 px-4 sm:px-6 border-b border-[#2b1418] flex items-center justify-between sticky top-0 z-30 transition-colors ${
+            theme === 'navy' ? 'bg-[#0b1324]' : 'bg-[#12090b]'
+          }`}
+        >
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
@@ -110,6 +120,15 @@ export default function App() {
               {activeTab.replace('-', ' ')}
             </h1>
           </div>
+
+          <button
+            onClick={() => setTheme((t) => (t === 'burgundy' ? 'navy' : 'burgundy'))}
+            title="Switch background theme"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1b0e11] border border-[#361c21] hover:border-[#9b1c22] text-xs text-[#e4cdd0] transition"
+          >
+            <Palette className="w-4 h-4 text-[#e8b954]" />
+            <span className="hidden sm:inline">{theme === 'navy' ? 'Burgundy' : 'Navy'}</span>
+          </button>
         </header>
 
         {/* Main Content */}
