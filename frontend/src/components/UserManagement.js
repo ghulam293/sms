@@ -132,7 +132,7 @@ export default function UserManagement({ token, user }) {
         {[
           { id: 'dashboard', label: 'User Directory' },
           { id: 'add', label: 'Add New User', icon: UserPlus },
-          { id: 'bulk', label: 'Bulk Import (CSV)', icon: Upload },
+          { id: 'bulk', label: 'Bulk Upload', icon: Upload },
           { id: 'permissions', label: 'Roles & Permissions', icon: Shield },
         ].map((t) => (
           <button
@@ -302,11 +302,22 @@ export default function UserManagement({ token, user }) {
         </form>
       )}
 
-      {/* Screen 4: Bulk Import */}
+      {/* Screen 4: Bulk Upload */}
       {subTab === 'bulk' && (
         <form onSubmit={handleBulkImport} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-6 space-y-4">
-          <h2 className="text-sm font-bold text-white">Bulk User Import (CSV)</h2>
-          <p className="text-xs text-[#a68589]">Format: <code>username, full_name, role, email, password</code> (one per line)</p>
+          <h2 className="text-sm font-bold text-white">Bulk User Upload</h2>
+          <p className="text-xs text-[#a68589]">Upload any file or paste lines: <code>username, full_name, role, email, password</code></p>
+          <input
+            type="file"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = (ev) => setCsvText(String(ev.target?.result || ''));
+              reader.readAsText(file);
+            }}
+            className="block w-full text-xs text-[#cba9ad] file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#281418] file:text-white hover:file:bg-[#3d1d22]"
+          />
           <textarea
             rows={5}
             value={csvText}
@@ -316,7 +327,7 @@ export default function UserManagement({ token, user }) {
           />
           {importMsg && <div className="text-xs text-[#2bb673]">{importMsg}</div>}
           <button type="submit" className="px-5 py-2.5 rounded-lg bg-[#a41d24] text-white text-xs font-semibold">
-            Import Users
+            Upload Users
           </button>
         </form>
       )}
