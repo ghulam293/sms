@@ -119,8 +119,8 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
               return (
                 <div key={c.title} className="rounded-xl bg-[#201014] border border-[#361c21] p-4 flex flex-col justify-between gap-3">
                   <div>
-                    <div className="w-8 h-8 rounded-lg bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
-                      <Icon className="w-4 h-4" />
+                    <div className="w-10 h-10 rounded-xl bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
+                      <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-xs font-semibold text-white mb-1">{c.title}</h3>
                     <p className="text-[11px] text-[#a68589]">{c.desc}</p>

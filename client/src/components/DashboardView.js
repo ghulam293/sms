@@ -229,8 +229,8 @@ export default function DashboardView({ user, data, onNavigate, onRefresh }) {
                   onClick={() => onNavigate(act.tab)}
                   className="flex flex-col items-center justify-center gap-2.5 p-4 rounded-xl bg-[#221115] border border-[#361c21] hover:border-[#9b1c22] transition"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#9b1c22] text-white flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
+                  <div className="w-11 h-11 rounded-xl bg-[#9b1c22] text-white flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
                   </div>
                   <span className="text-xs font-medium text-[#f5ecec]">{act.label}</span>
                 </button>
@@ -431,8 +431,8 @@ function HubCard({ icon: Icon, title, desc, badge }) {
   return (
     <div className="rounded-xl bg-[#201014] border border-[#361c21] p-4 flex flex-col justify-between gap-3">
       <div>
-        <div className="w-8 h-8 rounded-lg bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
-          <Icon className="w-4 h-4" />
+        <div className="w-10 h-10 rounded-xl bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
+          <Icon className="w-5 h-5" />
         </div>
         <h3 className="text-xs font-semibold text-white mb-1">{title}</h3>
         <p className="text-[11px] text-[#a68589] leading-relaxed">{desc}</p>
