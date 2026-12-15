@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Search, UserPlus, Upload, Shield, Trash2, KeyRound, CheckCircle, XCircle, GraduationCap, Users, Briefcase, Target, Eye, Plus } from 'lucide-react';
 
 const ROLE_OPTIONS = [
@@ -22,6 +22,7 @@ export default function UserManagement({ token, user }) {
   const [selectedUser, setSelectedUser] = useState(null);
   const [csvText, setCsvText] = useState('');
   const [importMsg, setImportMsg] = useState('');
+  const directoryRef = useRef(null);
 
   // Add User Form
   const [form, setForm] = useState({
@@ -175,7 +176,10 @@ export default function UserManagement({ token, user }) {
                     </div>
                     <div className="flex items-center gap-2 pt-1">
                       <button
-                        onClick={() => setRoleFilter(card.role)}
+                        onClick={() => {
+                          setRoleFilter(card.role);
+                          directoryRef.current?.scrollIntoView({ behavior: 'smooth' });
+                        }}
                         title={`View ${card.title}`}
                         className={`w-8 h-8 rounded-full ${card.ring} flex items-center justify-center hover:opacity-80 transition`}
                       >
@@ -205,7 +209,7 @@ export default function UserManagement({ token, user }) {
             <StatCard label="Active Accounts" value={users.filter((u) => u.status === 'Active').length} color="text-[#2bb673]" />
           </div>
 
-          <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-4">
+          <div ref={directoryRef} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-4">
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
                 <Search className="w-4 h-4 text-[#a68589] absolute left-3 top-2.5" />
