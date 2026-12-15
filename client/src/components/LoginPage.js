@@ -172,36 +172,6 @@ export default function LoginPage({ onLogin, lang, onToggleLang }) {
               {loading ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
-
-          {/* Prototype with demo data */}
-          <div className="mt-6 p-4 rounded-xl border border-dashed border-[#3d2025] bg-[#160b0d]">
-            <p className="text-xs font-semibold text-white mb-1">Prototype with demo data</p>
-            <p className="text-[11px] text-[#9c7b7f] mb-3">
-              Accounts and records below are examples. Click &quot;Fill in&quot; to test any role.
-            </p>
-            <div className="space-y-2">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <div key={acc.username} className="flex items-center justify-between gap-2 text-xs">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <code className="px-2 py-0.5 rounded bg-[#231215] text-[#e4cdd0] font-mono text-[11px]">
-                      {acc.username}
-                    </code>
-                    <span className="text-[#78595d]">/</span>
-                    <code className="px-2 py-0.5 rounded bg-[#231215] text-[#e4cdd0] font-mono text-[11px]">
-                      {acc.password}
-                    </code>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => fillDemo(acc)}
-                    className="px-2.5 py-1 rounded bg-[#2d1418] hover:bg-[#461c23] text-[#e4cdd0] text-[11px] font-medium shrink-0 transition"
-                  >
-                    Fill in
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>
