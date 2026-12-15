@@ -19,8 +19,45 @@ import {
 } from 'lucide-react';
 
 const NAV_BY_ROLE = {
+  super_admin: [
+    { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'user-management', label: 'User Management', icon: Users },
+    { id: 'notices', label: 'Notices', icon: Megaphone },
+    { id: 'calendar', label: 'Calendar', icon: Calendar },
+  ],
+  vice_principal: [
+    { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'academic-hub', label: 'Academic hub', icon: GraduationCap },
+    { id: 'attendance', label: 'Attendance', icon: ClipboardCheck },
+    { id: 'exams', label: 'Exams and results', icon: Award },
+    { id: 'report-cards', label: 'Report cards', icon: FileText },
+    { id: 'notices', label: 'Notices', icon: Megaphone },
+  ],
+  student: [
+    { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'timetable', label: 'Timetable', icon: Clock },
+    { id: 'attendance', label: 'Attendance', icon: ClipboardCheck },
+    { id: 'homework', label: 'Homework', icon: BookOpen },
+    { id: 'exams', label: 'Exams and results', icon: Award },
+    { id: 'report-cards', label: 'Report cards', icon: FileText },
+    { id: 'academic-hub', label: 'Academic hub', icon: GraduationCap },
+    { id: 'notices', label: 'Notices', icon: Megaphone },
+    { id: 'calendar', label: 'Calendar', icon: Calendar },
+  ],
+  accountant: [
+    { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'fees', label: 'Fees & Invoices', icon: CreditCard },
+    { id: 'notices', label: 'Notices', icon: Megaphone },
+  ],
+  receptionist: [
+    { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'gate-passes', label: 'Gate passes', icon: DoorOpen, badge: 1 },
+    { id: 'notices', label: 'Notices', icon: Megaphone },
+    { id: 'calendar', label: 'Calendar', icon: Calendar },
+  ],
   administrator: [
     { id: 'dashboard', label: 'Dashboard', icon: Home },
+    { id: 'user-management', label: 'User Management', icon: Users },
     { id: 'academic-hub', label: 'Academic hub', icon: GraduationCap },
     { id: 'attendance', label: 'Attendance', icon: ClipboardCheck },
     { id: 'gate-passes', label: 'Gate passes', icon: DoorOpen, badge: 1 },

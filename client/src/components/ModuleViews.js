@@ -39,6 +39,9 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
   const [hwDue, setHwDue] = useState('2026-12-20');
   const [hwTask, setHwTask] = useState('');
 
+  const [chatInput, setChatInput] = useState('');
+  const [chatLog, setChatLog] = useState([]);
+
   const avgMark = Math.round(
     Object.values(marks).reduce((sum, v) => sum + Number(v || 0), 0) / SCHOLARS_T12.length
   );
@@ -108,30 +111,60 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
           <p className="text-xs text-[#a68589]">
             Learning management in one place: syllabus plans, the daily curriculum log, weekly recaps and study notes.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {[
-              { icon: BookOpen, title: 'Syllabus plans', desc: 'Chapters for each class and subject, with progress taken from the daily log.', badge: '45% covered' },
-              { icon: ListTodo, title: 'Daily log', desc: 'Record the chapter and topics you covered today.', badge: '27/27 lessons logged, 5 days' },
-              { icon: CalendarDays, title: 'Weekly recap', desc: 'Each week from Sunday to Thursday, organised by month and class.', badge: 'Week of 13 Dec' },
-              { icon: FolderOpen, title: 'Notes', desc: 'Study notes, worksheets and slides shared by teachers.', badge: '7 files' },
-            ].map((c) => {
-              const Icon = c.icon;
-              return (
-                <div key={c.title} className="rounded-xl bg-[#201014] border border-[#361c21] p-4 flex flex-col justify-between gap-3">
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
-                      <Icon className="w-5 h-5" />
+          {hubTab === 'overview' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+              {[
+                { id: 'syllabus', icon: BookOpen, title: 'Syllabus plans', desc: 'Chapters for each class and subject, with progress taken from the daily log.', badge: '45% covered' },
+                { id: 'daily-log', icon: ListTodo, title: 'Daily log', desc: 'Record the chapter and topics you covered today.', badge: '27/27 lessons logged, 5 days' },
+                { id: 'weekly-recap', icon: CalendarDays, title: 'Weekly recap', desc: 'Each week from Sunday to Thursday, organised by month and class.', badge: 'Week of 13 Dec' },
+                { id: 'notes', icon: FolderOpen, title: 'Notes', desc: 'Study notes, worksheets and slides shared by teachers.', badge: '7 files' },
+              ].map((c) => {
+                const Icon = c.icon;
+                return (
+                  <button key={c.title} onClick={() => setHubTab(c.id)} className="text-left rounded-xl bg-[#201014] border border-[#361c21] hover:border-[#9b1c22] p-4 flex flex-col justify-between gap-3 transition">
+                    <div>
+                      <div className="w-10 h-10 rounded-xl bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-xs font-semibold text-white mb-1">{c.title}</h3>
+                      <p className="text-[11px] text-[#a68589]">{c.desc}</p>
                     </div>
-                    <h3 className="text-xs font-semibold text-white mb-1">{c.title}</h3>
-                    <p className="text-[11px] text-[#a68589]">{c.desc}</p>
-                  </div>
-                  <span className="inline-block self-start px-2.5 py-1 rounded-full bg-[#12263f] text-[#5ea3ff] border border-[#1d3b61] text-[10px] font-medium">
-                    {c.badge}
-                  </span>
+                    <span className="inline-block self-start px-2.5 py-1 rounded-full bg-[#12263f] text-[#5ea3ff] border border-[#1d3b61] text-[10px] font-medium">
+                      {c.badge}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {hubTab === 'syllabus' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {data?.academicHub?.syllabus?.map((s, i) => (
+                <div key={i} className="p-4 rounded-xl bg-[#221115] border border-[#361c21]">
+                  <div className="flex justify-between text-xs font-semibold text-white"><span>{s.subject}</span><span className="text-[#5ea3ff]">{s.progress}%</span></div>
+                  <div className="text-[11px] text-[#a68589] mt-1">{s.className} · {s.chapter}</div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
+
+          {hubTab === 'daily-log' && (
+            <div className="space-y-2.5">
+              {data?.academicHub?.dailyLogs?.map((log, i) => (
+                <div key={i} className="p-3.5 rounded-xl bg-[#221115] border border-[#361c21] flex justify-between text-xs">
+                  <div><div className="font-semibold text-white">{log.subject} ({log.className}) — {log.topic}</div><div className="text-[#a68589]">{log.teacher}</div></div>
+                  <span className="text-[#e8b954]">{log.date}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {(hubTab === 'weekly-recap' || hubTab === 'notes') && (
+            <div className="p-4 rounded-xl bg-[#221115] border border-[#361c21] text-xs text-[#cba9ad]">
+              {hubTab === 'weekly-recap' ? 'Week of 13 Dec — All Sunday–Thursday lesson recaps compiled.' : '7 study files uploaded for Grade 12 - Topaz 12 (T12).'}
+            </div>
+          )}
         </div>
       )}
 
@@ -643,11 +676,35 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
             <div className="text-xs font-semibold text-white border-b border-[#2a1519] pb-3">
               Mr. Badr Al Balushi <span className="font-normal text-[#a68589]">Parent of Zainab, Anwar · T12, E7</span>
             </div>
-            <div className="text-center text-xs text-[#a68589] my-auto">Start the conversation below.</div>
-            <div className="flex gap-2 pt-3 border-t border-[#2a1519]">
-              <input type="text" placeholder="Write a message" className="flex-1 px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white text-xs" />
-              <button className="px-4 py-2 rounded-lg bg-[#a41d24] text-white text-xs font-semibold">Send</button>
+            <div className="flex-1 py-4 space-y-2 overflow-y-auto">
+              {chatLog.length === 0 ? (
+                <div className="text-center text-xs text-[#a68589] my-auto">Start the conversation below.</div>
+              ) : (
+                chatLog.map((msg, idx) => (
+                  <div key={idx} className="ml-auto max-w-xs px-3 py-2 rounded-xl bg-[#9b1c22] text-white text-xs">
+                    {msg}
+                  </div>
+                ))
+              )}
             </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!chatInput.trim()) return;
+                setChatLog((prev) => [...prev, chatInput.trim()]);
+                setChatInput('');
+              }}
+              className="flex gap-2 pt-3 border-t border-[#2a1519]"
+            >
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                placeholder="Write a message"
+                className="flex-1 px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white text-xs"
+              />
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#a41d24] text-white text-xs font-semibold">Send</button>
+            </form>
           </div>
         </div>
       )}

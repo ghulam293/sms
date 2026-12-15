@@ -4,7 +4,10 @@ import { User, GraduationCap, Shield, Languages } from 'lucide-react';
 const ROLES = [
   { id: 'parent', label: 'Parent', icon: User },
   { id: 'teacher', label: 'Teacher', icon: GraduationCap },
-  { id: 'administrator', label: 'Administrator', icon: Shield },
+  { id: 'student', label: 'Student', icon: User },
+  { id: 'administrator', label: 'Principal', icon: Shield },
+  { id: 'super_admin', label: 'Super Admin', icon: Shield },
+  { id: 'accountant', label: 'Accountant', icon: Shield },
 ];
 
 const DEMO_ACCOUNTS = [

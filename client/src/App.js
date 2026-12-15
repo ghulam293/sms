@@ -4,14 +4,40 @@ import LoginPage from './components/LoginPage';
 import Sidebar from './components/Sidebar';
 import DashboardView from './components/DashboardView';
 import ModuleViews from './components/ModuleViews';
+import UserManagement from './components/UserManagement';
+import RoleDashboards from './components/RoleDashboards';
 
 export default function App() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem('ips_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [token, setToken] = useState(() => localStorage.getItem('ips_token'));
   const [lang, setLang] = useState('en');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState(null);
+
+  const navigateTab = useCallback((tab) => {
+    setActiveTab(tab);
+    window.history.pushState({ tab }, '', `#${tab}`);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = (e) => {
+      if (e.state?.tab) {
+        setActiveTab(e.state.tab);
+      } else {
+        setActiveTab('dashboard');
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const fetchDashboard = useCallback(async (role, authToken = token) => {
     if (!authToken) return;
@@ -38,8 +64,10 @@ export default function App() {
     return (
       <LoginPage
         onLogin={(loggedInUser, jwtToken) => {
+          localStorage.setItem('ips_user', JSON.stringify(loggedInUser));
           setUser(loggedInUser);
           setToken(jwtToken);
+          window.history.replaceState({ tab: 'dashboard' }, '', '#dashboard');
           setActiveTab('dashboard');
         }}
         lang={lang}
@@ -53,9 +81,10 @@ export default function App() {
       <Sidebar
         user={user}
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={navigateTab}
         onSignOut={() => {
           localStorage.removeItem('ips_token');
+          localStorage.removeItem('ips_user');
           setToken(null);
           setUser(null);
           setDashboardData(null);
@@ -81,27 +110,35 @@ export default function App() {
               {activeTab.replace('-', ' ')}
             </h1>
           </div>
-
-          <span className="px-3 py-1 rounded-full bg-[#36260d] text-[#e8b954] border border-[#5a3f15] text-[11px] font-medium">
-            Demo data
-          </span>
         </header>
 
         {/* Main Content */}
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
-          {activeTab === 'dashboard' ? (
-            <DashboardView
-              user={user}
-              data={dashboardData}
-              onNavigate={setActiveTab}
-              onRefresh={() => fetchDashboard(user.role)}
-            />
+          {activeTab === 'user-management' ? (
+            <UserManagement token={token} user={user} />
+          ) : activeTab === 'dashboard' ? (
+            ['administrator', 'teacher', 'parent'].includes(user.role) ? (
+              <DashboardView
+                user={user}
+                data={dashboardData}
+                onNavigate={navigateTab}
+                onRefresh={() => fetchDashboard(user.role)}
+              />
+            ) : (
+              <RoleDashboards
+                user={user}
+                data={dashboardData}
+                token={token}
+                onNavigate={navigateTab}
+                onRefresh={() => fetchDashboard(user.role)}
+              />
+            )
           ) : (
             <ModuleViews
               tab={activeTab}
               data={dashboardData}
               user={user}
-              onBack={() => setActiveTab('dashboard')}
+              onBack={() => window.history.back()}
               onRefresh={() => fetchDashboard(user.role)}
             />
           )}

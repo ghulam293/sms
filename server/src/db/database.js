@@ -29,12 +29,32 @@ export async function initDatabase() {
     id TEXT PRIMARY KEY,
     username TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
-    role TEXT NOT NULL CHECK(role IN ('parent','teacher','administrator')),
+    role TEXT NOT NULL,
     name_en TEXT NOT NULL,
     name_ar TEXT,
+    email TEXT,
+    mobile TEXT,
+    employee_id TEXT,
     subtitle TEXT,
     class_id TEXT,
-    avatar_initial TEXT
+    department TEXT,
+    status TEXT NOT NULL DEFAULT 'Active',
+    avatar_initial TEXT,
+    last_login TEXT,
+    created_at TEXT NOT NULL
+  )`);
+
+  await run(`CREATE TABLE IF NOT EXISTS role_permissions (
+    role TEXT NOT NULL,
+    module TEXT NOT NULL,
+    can_view INTEGER DEFAULT 0,
+    can_create INTEGER DEFAULT 0,
+    can_edit INTEGER DEFAULT 0,
+    can_delete INTEGER DEFAULT 0,
+    can_approve INTEGER DEFAULT 0,
+    can_export INTEGER DEFAULT 0,
+    can_manage INTEGER DEFAULT 0,
+    PRIMARY KEY (role, module)
   )`);
 
   await run(`CREATE TABLE IF NOT EXISTS classes (
@@ -48,11 +68,13 @@ export async function initDatabase() {
   await run(`CREATE TABLE IF NOT EXISTS students (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
+    name_ar TEXT,
     class_id TEXT NOT NULL,
     class_name TEXT NOT NULL,
     parent_id TEXT NOT NULL,
     guardian TEXT,
-    mobile TEXT
+    mobile TEXT,
+    status TEXT DEFAULT 'Active'
   )`);
 
   await run(`CREATE TABLE IF NOT EXISTS attendance (
@@ -117,6 +139,15 @@ export async function initDatabase() {
     status TEXT NOT NULL
   )`);
 
+  await run(`CREATE TABLE IF NOT EXISTS visitors (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    purpose TEXT NOT NULL,
+    visiting TEXT NOT NULL,
+    time_in TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Checked In'
+  )`);
+
   await run(`CREATE TABLE IF NOT EXISTS audit_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     actor TEXT NOT NULL,
@@ -125,20 +156,29 @@ export async function initDatabase() {
     created_at TEXT NOT NULL
   )`);
 
-  // Seed initial production-ready accounts if empty
   const existing = await get('SELECT COUNT(*) as count FROM users');
   if (existing.count === 0) {
-    const adminHash = await bcrypt.hash('admin123', 10);
-    const teachHash = await bcrypt.hash('teach123', 10);
-    const parentHash = await bcrypt.hash('parent123', 10);
+    const now = new Date().toISOString();
+    const hash = (pw) => bcrypt.hashSync(pw, 10);
 
-    await run(
-      `INSERT INTO users (id, username, password_hash, role, name_en, subtitle, class_id, avatar_initial) VALUES
-       ('admin1', 'admin', ?, 'administrator', 'Dr. Fawzia Shakir', 'Administrator · Principal', NULL, 'D'),
-       ('teacher1', 'asma', ?, 'teacher', 'Ms. Asma Ali Khaja', 'Teacher · Grade 12 - Topaz 12 (T12)', 'T12', 'A'),
-       ('parent1', 'parent1', ?, 'parent', 'Mr. Hamdan Al Harthi', 'Parent · Salim · Layla', NULL, 'H')`,
-      [adminHash, teachHash, parentHash]
-    );
+    const seedUsers = [
+      ['super1', 'superadmin', hash('super123'), 'super_admin', 'Eng. Tariq Al Zadjali', 'م. طارق الزدجالي', 'superadmin@ips.edu.om', '+968 9100 0001', 'SYS-001', 'Super Administrator · IT & Systems', null, 'IT & Systems', 'Active', 'T', now],
+      ['admin1', 'admin', hash('admin123'), 'administrator', 'Dr. Fawzia Shakir', 'د. فوزية شاكر', 'fawzia@ips.edu.om', '+968 9100 0002', 'ADM-001', 'Principal · International Pioneers School', null, 'Administration', 'Active', 'D', now],
+      ['vp1', 'vp', hash('vp123'), 'vice_principal', 'Mr. Khalid Al Maskari', 'أ. خالد المسكري', 'khalid.vp@ips.edu.om', '+968 9100 0003', 'VP-001', 'Vice Principal · Academic Coordinator', null, 'Academics', 'Active', 'K', now],
+      ['teacher1', 'asma', hash('teach123'), 'teacher', 'Ms. Asma Ali Khaja', 'أ. أسماء علي خاجة', 'asma@ips.edu.om', '+968 9100 0004', 'TCH-012', 'Teacher · Grade 12 - Topaz 12 (T12)', 'T12', 'Mathematics', 'Active', 'A', now],
+      ['student1', 'student1', hash('student123'), 'student', 'Salim Al Harthi', 'سالم الحارثي', 'salim.s@ips.edu.om', '+968 9000 0001', 'STU-1201', 'Student · Grade 12 - Topaz 12 (T12)', 'T12', 'Grade 12', 'Active', 'S', now],
+      ['parent1', 'parent1', hash('parent123'), 'parent', 'Mr. Hamdan Al Harthi', 'أ. حمدان الحارثي', 'hamdan@parent.ips.om', '+968 9000 0001', 'PAR-001', 'Parent · Salim · Layla', null, null, 'Active', 'H', now],
+      ['acc1', 'accountant', hash('acc123'), 'accountant', 'Mrs. Nadia Al Riyami', 'أ. نادية الريامية', 'accounts@ips.edu.om', '+968 9100 0005', 'FIN-001', 'Accountant · Finance Office', null, 'Finance', 'Active', 'N', now],
+      ['rec1', 'reception', hash('rec123'), 'receptionist', 'Ms. Huda Al Balushi', 'أ. هدى البلوشية', 'frontdesk@ips.edu.om', '+968 9100 0006', 'OFF-001', 'Receptionist · Front Office', null, 'Office', 'Active', 'H', now],
+    ];
+
+    for (const u of seedUsers) {
+      await run(
+        `INSERT INTO users (id, username, password_hash, role, name_en, name_ar, email, mobile, employee_id, subtitle, class_id, department, status, avatar_initial, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        u
+      );
+    }
 
     await run(`INSERT INTO classes (id, name, teacher, scholars, attendance) VALUES
       ('T12', 'Grade 12 - Topaz 12 (T12)', 'Ms. Asma Ali Khaja', 10, 94),
@@ -147,9 +187,9 @@ export async function initDatabase() {
       ('C4', 'Grade 4 - Coral 4 (C4)', 'Mr. Hilal Al Wahaibi', 3, 93),
       ('P2', 'Grade 2 - Pearl 2 (P2)', 'Ms. Moza Al Hajri', 3, 92)`);
 
-    await run(`INSERT INTO students (id, name, class_id, class_name, parent_id, guardian, mobile) VALUES
-      ('s1', 'Salim Al Harthi', 'T12', 'Grade 12 - Topaz 12 (T12)', 'parent1', 'Mr. Hamdan Al Harthi', '+968 9000 0001'),
-      ('s2', 'Layla Al Harthi', 'E7', 'Grade 7 - Emerald 7 (E7)', 'parent1', 'Mr. Hamdan Al Harthi', '+968 9000 0001')`);
+    await run(`INSERT INTO students (id, name, name_ar, class_id, class_name, parent_id, guardian, mobile) VALUES
+      ('s1', 'Salim Al Harthi', 'سالم الحارثي', 'T12', 'Grade 12 - Topaz 12 (T12)', 'parent1', 'Mr. Hamdan Al Harthi', '+968 9000 0001'),
+      ('s2', 'Layla Al Harthi', 'ليلى الحارثي', 'E7', 'Grade 7 - Emerald 7 (E7)', 'parent1', 'Mr. Hamdan Al Harthi', '+968 9000 0001')`);
 
     await run(`INSERT INTO notices (id, title, audience, body, date, author) VALUES
       ('n1', 'Term 1 report cards', 'Everyone', 'Term 1 report cards are now available for review.', '13 Dec 2026', 'Dr. Fawzia Shakir'),
@@ -163,6 +203,27 @@ export async function initDatabase() {
       ('hw2', 'Chemistry', 'Balance the ten given equations', 'Grade 12 - Topaz 12 (T12)', '18 Dec 2026', 'Open', 'Ms. Asma Ali Khaja')`);
 
     await run(`INSERT INTO invoices (id, family, parent_id, amount, due, status) VALUES
-      ('inv1', 'Al Harthi Family (Salim & Layla)', 'parent1', 'OMR 870.000', '30 Dec 2026', 'Unpaid')`);
+      ('inv1', 'Al Harthi Family (Salim & Layla)', 'parent1', 'OMR 870.000', '30 Dec 2026', 'Unpaid'),
+      ('inv2', 'Al Balushi Family', 'parent2', 'OMR 780.000', '01 Dec 2026', 'Overdue'),
+      ('inv3', 'Al Lawati Family', 'parent3', 'OMR 780.000', '01 Dec 2026', 'Overdue')`);
+
+    await run(`INSERT INTO visitors (id, name, purpose, visiting, time_in, status) VALUES
+      ('v1', 'Mr. Rashid Al Rawahi', 'Parent Inquiry', 'Principal Office', '09:15 AM', 'Checked In')`);
+
+    // Seed default role permissions matrix
+    const modules = ['Users', 'Students', 'Teachers', 'Attendance', 'Exams', 'Report Cards', 'Fees', 'Gate Passes', 'Notices'];
+    const roles = ['super_admin', 'administrator', 'vice_principal', 'teacher', 'student', 'parent', 'accountant', 'receptionist'];
+    for (const r of roles) {
+      for (const m of modules) {
+        const isAdmin = r === 'super_admin' || r === 'administrator';
+        const canView = isAdmin || (r === 'teacher' && ['Students', 'Attendance', 'Exams', 'Report Cards', 'Gate Passes', 'Notices'].includes(m)) || (r === 'accountant' && m === 'Fees') || (r === 'receptionist' && ['Students', 'Gate Passes', 'Notices'].includes(m)) || (r === 'vice_principal' && ['Students', 'Teachers', 'Attendance', 'Exams', 'Report Cards'].includes(m)) ? 1 : 0;
+        const canManage = isAdmin ? 1 : 0;
+        await run(
+          `INSERT OR IGNORE INTO role_permissions (role, module, can_view, can_create, can_edit, can_delete, can_approve, can_export, can_manage)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [r, m, canView, isAdmin ? 1 : 0, isAdmin ? 1 : 0, r === 'super_admin' ? 1 : 0, isAdmin ? 1 : 0, isAdmin ? 1 : 0, canManage]
+        );
+      }
+    }
   }
 }
