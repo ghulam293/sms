@@ -498,6 +498,24 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
 
       {tab === 'homework' && (
         <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { title: 'Upload Homework', sub: 'Select class & subject to upload homework.', icon: Upload, bg: 'bg-[#ea580c]' },
+              { title: 'Current Homeworks', sub: 'View current pending homeworks and submissions.', icon: BookOpen, bg: 'bg-[#0d9488]' },
+              { title: 'Homework History', sub: 'Browse past homeworks and submission records.', icon: Clock, bg: 'bg-[#7c3aed]' },
+            ].map((c) => {
+              const Icon = c.icon;
+              return (
+                <div key={c.title} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 flex flex-col items-center text-center gap-3">
+                  <div className={`w-12 h-12 rounded-2xl ${c.bg} text-white flex items-center justify-center shadow-md`}>
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <div className="text-sm font-bold text-white">{c.title}</div>
+                  <p className="text-xs text-[#a68589]">{c.sub}</p>
+                </div>
+              );
+            })}
+          </div>
           {user.role === 'teacher' && (
             <form onSubmit={handlePostHomework} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-4">
               <h2 className="text-sm font-semibold text-white">Upload homework</h2>
