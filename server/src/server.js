@@ -267,8 +267,17 @@ app.post('/api/homework', authenticate, requireRole('teacher', 'administrator'),
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, db: 'sqlite' }));
 
-initDatabase().then(() => {
-  app.listen(PORT, () => {
-    console.log(`IPS SMS Production Server running on http://localhost:${PORT}`);
+const dbReady = initDatabase();
+
+if (!process.env.VERCEL) {
+  dbReady.then(() => {
+    app.listen(PORT, () => {
+      console.log(`IPS SMS Production Server running on http://localhost:${PORT}`);
+    });
   });
-});
+}
+
+export default async function handler(req, res) {
+  await dbReady;
+  return app(req, res);
+}
