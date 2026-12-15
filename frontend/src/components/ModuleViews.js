@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Upload, Download, BookOpen, ListTodo, CalendarDays, FolderOpen } from 'lucide-react';
+import { Check, Upload, Download, BookOpen, ListTodo, CalendarDays, FolderOpen, Eye, Plus, Trash2, Clock } from 'lucide-react';
 
 const SCHOLARS_T12 = [
   { id: 1, name: 'Salim Al Harthi', guardian: 'Mr. Hamdan Al Harthi', mobile: '+968 9000 0001', rate14: '99%', mark: 75 },
@@ -757,19 +757,65 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
       )}
 
       {tab === 'fees' && (
-        <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-3">
-          {data?.fees?.map((f) => (
-            <div key={f.id} className="p-4 rounded-xl bg-[#221115] border border-[#361c21] flex items-center justify-between gap-4">
-              <div>
-                <div className="text-sm font-semibold text-white">{f.family}</div>
-                <div className="text-xs text-[#a68589]">Due: {f.due}</div>
-              </div>
-              <div className="text-right">
-                <div className="text-sm font-bold text-[#e8b954]">{f.amount}</div>
-                <div className={`text-[11px] ${f.status === 'Overdue' ? 'text-[#ff8a8a]' : 'text-[#a68589]'}`}>{f.status}</div>
-              </div>
+        <div className="space-y-5">
+          <div className="rounded-2xl bg-gradient-to-r from-[#87171c] to-[#5e0f13] p-5 flex items-center gap-3 text-white shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <Clock className="w-5 h-5" />
             </div>
-          ))}
+            <p className="text-sm font-medium">View, register, update, import, and manage Fee Management &amp; Invoicing records.</p>
+          </div>
+
+          {['administrator', 'accountant'].includes(user.role) && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              {[
+                { title: 'View Fees', sub: 'View existing fee & invoicing records', icon: Eye, bg: 'bg-[#0284c7]', onClick: () => {} },
+                { title: '+ Add New Fee', sub: 'Register new fee', icon: Plus, bg: 'bg-[#10b981]', onClick: () => {} },
+                { title: 'Upload / Import File', sub: 'Bulk upload records or documents', icon: Upload, bg: 'bg-[#0d9488]', onClick: () => {} },
+                {
+                  title: 'Download Records',
+                  sub: 'Export to CSV / JSON',
+                  icon: Download,
+                  bg: 'bg-[#87171c]',
+                  onClick: () => {
+                    const blob = new Blob([JSON.stringify(data?.fees || [], null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'ips-fee-records.json';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  },
+                },
+                { title: 'Delete Records', sub: 'Remove selected records', icon: Trash2, bg: 'bg-[#dc2626]', onClick: () => {} },
+              ].map((act) => {
+                const Icon = act.icon;
+                return (
+                  <button key={act.title} onClick={act.onClick} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] hover:border-[#9b1c22] p-4 flex flex-col items-center text-center gap-2.5 transition">
+                    <div className={`w-11 h-11 rounded-xl ${act.bg} text-white flex items-center justify-center shadow-md`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="text-xs font-bold text-white">{act.title}</div>
+                    <div className="text-[11px] text-[#a68589]">{act.sub}</div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-3">
+            {data?.fees?.map((f) => (
+              <div key={f.id} className="p-4 rounded-xl bg-[#221115] border border-[#361c21] flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-sm font-semibold text-white">{f.family}</div>
+                  <div className="text-xs text-[#a68589]">Due: {f.due}</div>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm font-bold text-[#e8b954]">{f.amount}</div>
+                  <div className={`text-[11px] ${f.status === 'Overdue' ? 'text-[#ff8a8a]' : 'text-[#a68589]'}`}>{f.status}</div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
