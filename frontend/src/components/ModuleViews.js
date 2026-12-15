@@ -332,7 +332,7 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
 
       {tab === 'exams' && (
         <div className="space-y-5">
-          <div className="rounded-2xl bg-gradient-to-r from-[#059669] to-[#047857] p-5 text-white shadow-md">
+          <div className="rounded-2xl bg-gradient-to-r from-[#9b1c22] to-[#6e1116] p-5 text-white shadow-md">
             <h2 className="text-base font-bold">Exams &amp; Results Management</h2>
             <p className="text-xs text-white/85 mt-0.5">Results and DateSheet.</p>
           </div>
