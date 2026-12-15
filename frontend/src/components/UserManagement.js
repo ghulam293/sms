@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Search, UserPlus, Upload, Shield, Trash2, KeyRound, CheckCircle, XCircle } from 'lucide-react';
+import { Search, UserPlus, Upload, Shield, Trash2, KeyRound, CheckCircle, XCircle, GraduationCap, Users, Briefcase, Target, Eye, Plus } from 'lucide-react';
 
 const ROLE_OPTIONS = [
   'super_admin',
@@ -152,6 +152,52 @@ export default function UserManagement({ token, user }) {
       {/* Screen 1: User Management Dashboard */}
       {subTab === 'dashboard' && (
         <div className="space-y-5">
+          {/* User Management & Roles Cards */}
+          <div>
+            <h2 className="text-base font-bold text-white mb-3 pb-2 border-b border-[#9b1c22]">User Management &amp; Roles</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                { title: 'Students', desc: 'View and manage student profiles, classes, and enrollment details.', role: 'student', icon: GraduationCap, bg: 'bg-[#10b981]', ring: 'text-[#10b981] bg-[#10b981]/15' },
+                { title: 'Parents / Guardians', desc: 'Manage parent accounts and link them to their children.', role: 'parent', icon: Users, bg: 'bg-[#7c3aed]', ring: 'text-[#a78bfa] bg-[#7c3aed]/15' },
+                { title: 'Employees', desc: 'Add, edit, and manage teachers and other school employees.', role: 'teacher', icon: Briefcase, bg: 'bg-[#0284c7]', ring: 'text-[#38bdf8] bg-[#0284c7]/15' },
+                { title: 'Admins', desc: 'Manage school administrators and their access.', role: 'administrator', icon: Shield, bg: 'bg-[#1e293b]', ring: 'text-[#94a3b8] bg-[#1e293b]/60' },
+                { title: 'Lead Management', desc: 'Review and approve pending join requests from families.', role: 'all', icon: Target, bg: 'bg-[#e11d48]', ring: 'text-[#fb7185] bg-[#e11d48]/15' },
+              ].map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div key={card.title} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 flex flex-col items-center text-center gap-3 hover:border-[#9b1c22] transition">
+                    <div className={`w-12 h-12 rounded-2xl ${card.bg} text-white flex items-center justify-center shadow-md`}>
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">{card.title}</div>
+                      <p className="text-xs text-[#a68589] mt-1">{card.desc}</p>
+                    </div>
+                    <div className="flex items-center gap-2 pt-1">
+                      <button
+                        onClick={() => setRoleFilter(card.role)}
+                        title={`View ${card.title}`}
+                        className={`w-8 h-8 rounded-full ${card.ring} flex items-center justify-center hover:opacity-80 transition`}
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (card.role !== 'all') setForm((f) => ({ ...f, role: card.role }));
+                          setSubTab('add');
+                        }}
+                        title={`Add ${card.title}`}
+                        className={`w-8 h-8 rounded-full ${card.ring} flex items-center justify-center hover:opacity-80 transition`}
+                      >
+                        <Plus className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <StatCard label="Total Users" value={users.length} />
             <StatCard label="Students" value={users.filter((u) => u.role === 'student').length} />
