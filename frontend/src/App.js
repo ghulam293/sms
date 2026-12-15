@@ -158,6 +158,7 @@ export default function App() {
               data={dashboardData}
               user={user}
               onBack={() => window.history.back()}
+              onNavigate={navigateTab}
               onRefresh={() => fetchDashboard(user.role)}
             />
           )}

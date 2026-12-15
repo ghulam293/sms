@@ -14,7 +14,7 @@ const SCHOLARS_T12 = [
   { id: 10, name: 'Zainab Al Balushi', guardian: 'Mr. Badr Al Balushi', mobile: '+968 9000 0010', rate14: '93%', mark: 48 },
 ];
 
-export default function ModuleViews({ tab, data, user, onRefresh }) {
+export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) {
   const visibleScholars =
     user.role === 'student'
       ? SCHOLARS_T12.filter((s) => s.name === user.name)
@@ -621,7 +621,7 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
               <div className="text-sm font-semibold text-white">7 · Science · C4</div>
               <div className="text-xs text-[#a68589]">Tuesday 15 Dec · 11:50 - 12:30 · covering Ms. Moza Al Hajri</div>
             </div>
-            <button className="px-4 py-2 rounded-lg bg-[#a41d24] text-white text-xs font-semibold self-start sm:self-center">Take attendance</button>
+            <button onClick={() => onNavigate && onNavigate('attendance')} className="px-4 py-2 rounded-lg bg-[#a41d24] hover:bg-[#b8232b] text-white text-xs font-semibold self-start sm:self-center">Take attendance</button>
           </div>
           <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 overflow-x-auto">
             <div className="text-sm font-semibold text-white mb-3">Ms. Moza Al Hajri <span className="text-xs font-normal text-[#a68589]">Sick leave · 6 lessons</span></div>
