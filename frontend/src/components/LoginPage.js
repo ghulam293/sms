@@ -31,7 +31,7 @@ export default function LoginPage({ onLogin, lang, onToggleLang }) {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password, role: selectedRole }),
+        body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -108,31 +108,8 @@ export default function LoginPage({ onLogin, lang, onToggleLang }) {
             {lang === 'ar' ? 'تسجيل الدخول' : 'Sign in'}
           </h2>
           <p className="text-sm text-[#a68589] mb-6">
-            Choose who you are, then enter your account details.
+            Enter your account details to continue.
           </p>
-
-          {/* Role Selector */}
-          <div className="grid grid-cols-3 gap-3 mb-6">
-            {ROLES.map((r) => {
-              const Icon = r.icon;
-              const active = selectedRole === r.id;
-              return (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => setSelectedRole(r.id)}
-                  className={`flex flex-col items-center justify-center gap-2 py-3.5 px-2 rounded-xl border text-xs font-medium transition ${
-                    active
-                      ? 'bg-[#2a1216] border-[#9b1c22] text-white shadow-inner'
-                      : 'bg-[#190d10] border-[#331a1e] text-[#a68589] hover:border-[#532930]'
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{r.label}</span>
-                </button>
-              );
-            })}
-          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
