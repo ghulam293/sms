@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Upload, Download, BookOpen, ListTodo, CalendarDays, FolderOpen, Eye, Plus, Trash2, Clock } from 'lucide-react';
+import { Check, Upload, Download, BookOpen, ListTodo, CalendarDays, FolderOpen, Eye, Plus, Trash2, Clock, Award } from 'lucide-react';
 
 const SCHOLARS_T12 = [
   { id: 1, name: 'Salim Al Harthi', guardian: 'Mr. Hamdan Al Harthi', mobile: '+968 9000 0001', rate14: '99%', mark: 75 },
@@ -331,7 +331,37 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
       )}
 
       {tab === 'exams' && (
-        <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 sm:p-6 space-y-4">
+        <div className="space-y-5">
+          <div className="rounded-2xl bg-gradient-to-r from-[#059669] to-[#047857] p-5 text-white shadow-md">
+            <h2 className="text-base font-bold">Exams &amp; Results Management</h2>
+            <p className="text-xs text-white/85 mt-0.5">Results and DateSheet.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 flex flex-col items-center text-center gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#87171c] text-white flex items-center justify-center shadow-md">
+                <Award className="w-6 h-6" />
+              </div>
+              <h3 className="text-sm font-bold text-white">Official Progress and Report Card</h3>
+              <p className="text-xs text-[#a68589]">Official Progress Report 2026–2027 with school crest, Term 1 &amp; 2 tests, comments, attendance, and signatures.</p>
+              <button onClick={() => onNavigate && onNavigate('report-cards')} className="px-4 py-1.5 rounded-lg bg-[#2a1216] hover:bg-[#3d171d] text-[#ff8a8a] text-xs font-semibold transition">
+                Open Report Cards &gt;
+              </button>
+            </div>
+
+            <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 flex flex-col items-center text-center gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#059669] text-white flex items-center justify-center shadow-md">
+                <CalendarDays className="w-6 h-6" />
+              </div>
+              <h3 className="text-sm font-bold text-white">DateSheet</h3>
+              <p className="text-xs text-[#a68589]">Classes schedule management with short tests and term assessments.</p>
+              <button onClick={() => onNavigate && onNavigate('timetable')} className="px-4 py-1.5 rounded-lg bg-[#102e20] hover:bg-[#16402d] text-[#2bb673] text-xs font-semibold transition">
+                Open Timetable &gt;
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-white">Enter marks · Grade 12 - Topaz 12 (T12) · Mathematics</h2>
             <span className="text-xs text-[#e8b954] font-semibold">Class average: {avgMark}%</span>
@@ -382,6 +412,7 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
               {marksSaved ? 'Marks saved!' : 'Save marks'}
             </button>
           )}
+          </div>
         </div>
       )}
 
