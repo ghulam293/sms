@@ -127,15 +127,15 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
               ].map((c) => {
                 const Icon = c.icon;
                 return (
-                  <button key={c.title} onClick={() => setHubTab(c.id)} className="text-left rounded-xl bg-[#201014] border border-[#361c21] hover:border-[#9b1c22] p-4 flex flex-col justify-between gap-3 transition">
+                  <button key={c.title} onClick={() => setHubTab(c.id)} className="text-left rounded-2xl bg-[#201014] border border-[#361c21] hover:border-[#9b1c22] hover:-translate-y-0.5 p-5 flex flex-col justify-between gap-4 transition-all shadow-sm">
                     <div>
-                      <div className="w-10 h-10 rounded-xl bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
-                        <Icon className="w-5 h-5" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#9b1c22] to-[#6e1116] text-white flex items-center justify-center mb-3.5 shadow-md">
+                        <Icon className="w-6 h-6" />
                       </div>
-                      <h3 className="text-xs font-semibold text-white mb-1">{c.title}</h3>
-                      <p className="text-[11px] text-[#a68589]">{c.desc}</p>
+                      <h3 className="text-base font-bold text-white mb-1.5">{c.title}</h3>
+                      <p className="text-xs text-[#cbb0b4] leading-relaxed">{c.desc}</p>
                     </div>
-                    <span className="inline-block self-start px-2.5 py-1 rounded-full bg-[#12263f] text-[#5ea3ff] border border-[#1d3b61] text-[10px] font-medium">
+                    <span className="inline-block self-start px-3 py-1 rounded-full bg-[#12263f] text-[#5ea3ff] border border-[#1d3b61] text-xs font-semibold">
                       {c.badge}
                     </span>
                   </button>
