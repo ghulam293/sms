@@ -420,9 +420,9 @@ export default function DashboardView({ user, data, onNavigate, onRefresh }) {
 function KpiCard({ title, value, sub, valueColor = 'text-white' }) {
   return (
     <div className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5">
-      <div className="text-xs text-[#cba9ad] mb-2">{title}</div>
+      <div className="text-sm text-[#e4cdd0] mb-2">{title}</div>
       <div className={`text-2xl sm:text-3xl font-bold ${valueColor} mb-1`}>{value}</div>
-      <div className="text-[11px] text-[#9c7b7f]">{sub}</div>
+      <div className="text-xs text-[#b8979b]">{sub}</div>
     </div>
   );
 }
@@ -434,11 +434,11 @@ function HubCard({ icon: Icon, title, desc, badge }) {
         <div className="w-10 h-10 rounded-xl bg-[#38161b] text-[#e88a90] flex items-center justify-center mb-3">
           <Icon className="w-5 h-5" />
         </div>
-        <h3 className="text-xs font-semibold text-white mb-1">{title}</h3>
-        <p className="text-[11px] text-[#a68589] leading-relaxed">{desc}</p>
+        <h3 className="text-sm font-semibold text-white mb-1">{title}</h3>
+        <p className="text-xs text-[#b8979b] leading-relaxed">{desc}</p>
       </div>
       <div>
-        <span className="inline-block px-2.5 py-1 rounded-full bg-[#12263f] text-[#5ea3ff] border border-[#1d3b61] text-[10px] font-medium">
+        <span className="inline-block px-2.5 py-1 rounded-full bg-[#12263f] text-[#5ea3ff] border border-[#1d3b61] text-xs font-medium">
           {badge}
         </span>
       </div>
