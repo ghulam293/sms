@@ -762,7 +762,7 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
             <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5" />
             </div>
-            <p className="text-sm font-medium">View, register, update, import, and manage Fee Management &amp; Invoicing records.</p>
+            <p className="text-sm font-medium">View, register, update, upload, and manage Fee Management &amp; Invoicing records.</p>
           </div>
 
           {['administrator', 'accountant'].includes(user.role) && (
@@ -770,7 +770,7 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
               {[
                 { title: 'View Fees', sub: 'View existing fee & invoicing records', icon: Eye, bg: 'bg-[#0284c7]', onClick: () => {} },
                 { title: '+ Add New Fee', sub: 'Register new fee', icon: Plus, bg: 'bg-[#10b981]', onClick: () => {} },
-                { title: 'Upload / Import File', sub: 'Bulk upload records or documents', icon: Upload, bg: 'bg-[#0d9488]', onClick: () => {} },
+                { title: 'Upload File', sub: 'Bulk upload records or documents', icon: Upload, bg: 'bg-[#0d9488]', onClick: () => {} },
                 {
                   title: 'Download Records',
                   sub: 'Export to CSV / JSON',
