@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Plus, BookOpen, ListTodo, CalendarDays, FolderOpen } from 'lucide-react';
+import { Check, Upload, Download, BookOpen, ListTodo, CalendarDays, FolderOpen } from 'lucide-react';
 
 const SCHOLARS_T12 = [
   { id: 1, name: 'Salim Al Harthi', guardian: 'Mr. Hamdan Al Harthi', mobile: '+968 9000 0001', rate14: '99%', mark: 75 },
@@ -449,7 +449,7 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
         <div className="space-y-5">
           {user.role !== 'parent' && (
             <form onSubmit={handlePostHomework} className="rounded-2xl bg-[#1b0e11] border border-[#361c21] p-5 space-y-4">
-              <h2 className="text-sm font-semibold text-white">Post homework</h2>
+              <h2 className="text-sm font-semibold text-white">Upload homework</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <select value={hwClass} onChange={(e) => setHwClass(e.target.value)} className="px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white text-xs">
                   <option>Grade 12 - Topaz 12 (T12)</option>
@@ -473,8 +473,8 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                 className="w-full px-3 py-2 rounded-lg bg-[#12090b] border border-[#361c21] text-white text-xs"
               />
               <button type="submit" className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#a41d24] hover:bg-[#b8232b] text-white text-xs font-semibold">
-                <Plus className="w-3.5 h-3.5" />
-                <span>Post</span>
+                <Upload className="w-3.5 h-3.5" />
+                <span>Upload</span>
               </button>
             </form>
           )}
@@ -487,7 +487,25 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                   <div className="text-sm font-semibold text-white">{hw.title}</div>
                   <div className="text-xs text-[#a68589]">{hw.subject} · {hw.className} · Due {hw.due}</div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#36260d] text-[#e8b954] text-xs font-medium">{hw.status}</span>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-full bg-[#36260d] text-[#e8b954] text-xs font-medium">{hw.status}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const blob = new Blob([`${hw.subject} - ${hw.title}\nClass: ${hw.className}\nDue: ${hw.due}`], { type: 'text/plain' });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = `${hw.subject}-homework.txt`;
+                      a.click();
+                      URL.revokeObjectURL(url);
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#281418] hover:bg-[#3d1d22] text-white text-xs"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download</span>
+                  </button>
+                </div>
               </div>
             ))}
           </div>
