@@ -15,6 +15,12 @@ const SCHOLARS_T12 = [
 ];
 
 export default function ModuleViews({ tab, data, user, onRefresh }) {
+  const visibleScholars =
+    user.role === 'student'
+      ? SCHOLARS_T12.filter((s) => s.name === user.name)
+      : user.role === 'parent'
+      ? SCHOLARS_T12.filter((s) => s.name === 'Salim Al Harthi')
+      : SCHOLARS_T12;
   const [hubTab, setHubTab] = useState('overview');
   const [attLesson, setAttLesson] = useState('3. Mathematics · yours');
   const [attStatus, setAttStatus] = useState(
@@ -220,7 +226,7 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#2a1519]">
-                {SCHOLARS_T12.map((s) => (
+                {visibleScholars.map((s) => (
                   <tr key={s.id} className="hover:bg-[#231215]">
                     <td className="py-3 pr-3 text-[#a68589]">{s.id}</td>
                     <td className="py-3 pr-4 font-medium text-white">{s.name}</td>
@@ -335,7 +341,7 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#2a1519]">
-                {SCHOLARS_T12.map((s) => (
+                {visibleScholars.map((s) => (
                   <tr key={s.id}>
                     <td className="py-2.5 pr-3 text-[#a68589]">{s.id}</td>
                     <td className="py-2.5 pr-4 font-medium text-white">{s.name}</td>
