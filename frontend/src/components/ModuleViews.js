@@ -658,9 +658,11 @@ export default function ModuleViews({ tab, data, user, onNavigate, onRefresh }) 
               {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
                 <div key={day} className={`min-h-[54px] p-1.5 rounded-lg border text-left ${day === 15 ? 'border-[#e88a90] bg-[#2a1216]' : 'border-[#2a1519] bg-[#160b0d]'}`}>
                   <div className="text-[11px] font-semibold text-white">{day}</div>
-                  {day === 3 && <div className="mt-1 px-1 py-0.5 rounded bg-[#361115] text-[#ff8a8a] text-[9px] truncate">Term assessment 1</div>}
-                  {day === 17 && <div className="mt-1 px-1 py-0.5 rounded bg-[#36260d] text-[#e8b954] text-[9px] truncate">Report cards relea...</div>}
-                  {day === 21 && <div className="mt-1 px-1 py-0.5 rounded bg-[#361115] text-[#ff8a8a] text-[9px] truncate">Parent-teacher me...</div>}
+                  {day === 3 && <div className="mt-1 px-1 py-0.5 rounded bg-[#361115] text-[#ff8a8a] text-[9px] truncate">● Term assessment 1</div>}
+                  {day === 10 && <div className="mt-1 px-1 py-0.5 rounded bg-[#102e20] text-[#2bb673] text-[9px] truncate">● Science Activity</div>}
+                  {day === 17 && <div className="mt-1 px-1 py-0.5 rounded bg-[#36260d] text-[#e8b954] text-[9px] truncate">● Report cards relea...</div>}
+                  {day === 21 && <div className="mt-1 px-1 py-0.5 rounded bg-[#361115] text-[#ff8a8a] text-[9px] truncate">● Parent-teacher me...</div>}
+                  {day === 24 && <div className="mt-1 px-1 py-0.5 rounded bg-[#12263f] text-[#5ea3ff] text-[9px] truncate">● Winter Break</div>}
                 </div>
               ))}
             </div>
