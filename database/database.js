@@ -4,7 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = process.env.VERCEL ? '/tmp/ips.db' : path.join(__dirname, '../../ips.db');
+const DB_PATH = process.env.VERCEL ? '/tmp/ips.db' : path.join(__dirname, 'ips.db');
 
 const db = new DatabaseSync(DB_PATH);
 

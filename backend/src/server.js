@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
-import { initDatabase, get, all, run } from './db/database.js';
+import { initDatabase, get, all, run } from '../../database/database.js';
 import { authenticate, requireRole, signToken } from './middleware/auth.js';
 import { INITIAL_STATE } from './data/seedData.js';
 
