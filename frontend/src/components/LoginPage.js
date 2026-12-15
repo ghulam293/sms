@@ -59,9 +59,7 @@ export default function LoginPage({ onLogin, lang, onToggleLang }) {
       {/* Left Branding Panel */}
       <div className="bg-[#2d0c11] p-8 sm:p-12 lg:p-16 flex flex-col justify-center border-b lg:border-b-0 lg:border-e border-[#461920]">
         <div className="max-w-md mx-auto lg:mx-0">
-          <div className="w-12 h-12 rounded-xl bg-white text-[#2d0c11] font-extrabold text-lg flex items-center justify-center shadow-md mb-6">
-            IPS
-          </div>
+          <img src="/ips-logo.jpg" alt="IPS Logo" className="w-16 h-16 rounded-xl object-contain bg-black/40 p-1 shadow-md mb-6" />
           <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-2">
             {lang === 'ar' ? 'مدرسة الرواد الدولية' : 'International Pioneers School'}
           </h1>

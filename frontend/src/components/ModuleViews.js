@@ -392,7 +392,7 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
             <div className="rounded-2xl bg-white text-[#1a1a1a] p-6 sm:p-8 shadow-xl space-y-5">
               <div className="flex items-center gap-4 border-b border-gray-200 pb-4 justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-lg bg-[#8b1a20] text-white font-extrabold text-sm flex items-center justify-center">IPS</div>
+                  <img src="/ips-logo.jpg" alt="IPS Logo" className="w-12 h-12 rounded-lg object-contain bg-black p-0.5" />
                   <div>
                     <h3 className="text-lg font-bold text-[#1a1a1a]">International Pioneers School</h3>
                     <p className="text-xs text-gray-500">Student report card · Academic year 2026-2027 · Term 1</p>

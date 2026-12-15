@@ -133,9 +133,7 @@ export default function Sidebar({
           {/* Brand Header */}
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-white text-[#260b0f] font-extrabold text-xs flex items-center justify-center shrink-0">
-                IPS
-              </div>
+              <img src="/ips-logo.jpg" alt="IPS Logo" className="w-10 h-10 rounded-lg object-contain bg-black/40 p-0.5 shrink-0" />
               <div className="leading-tight">
                 <div className="text-xs font-bold tracking-wide text-white uppercase">
                   International Pioneers School
