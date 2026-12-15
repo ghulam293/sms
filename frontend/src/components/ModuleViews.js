@@ -231,28 +231,34 @@ export default function ModuleViews({ tab, data, user, onRefresh }) {
                     <td className="py-3 pr-3 text-[#a68589]">{s.id}</td>
                     <td className="py-3 pr-4 font-medium text-white">{s.name}</td>
                     <td className="py-3 pr-4">
-                      <div className="inline-flex rounded-lg border border-[#361c21] overflow-hidden">
-                        {['P', 'L', 'A', 'E'].map((code) => (
-                          <button
-                            key={code}
-                            onClick={() => {
-                              setAttStatus((prev) => ({ ...prev, [s.id]: code }));
-                              setAttSaved(false);
-                            }}
-                            className={`px-2.5 py-1 text-[11px] font-semibold transition ${
-                              attStatus[s.id] === code
-                                ? code === 'P'
-                                  ? 'bg-[#2bb673] text-[#0d1f16]'
-                                  : code === 'A'
-                                  ? 'bg-[#a41d24] text-white'
-                                  : 'bg-[#e8b954] text-[#261a05]'
-                                : 'bg-[#190d10] text-[#a68589] hover:text-white'
-                            }`}
-                          >
-                            {code}
-                          </button>
-                        ))}
-                      </div>
+                      {['teacher', 'administrator', 'vice_principal'].includes(user.role) ? (
+                        <div className="inline-flex rounded-lg border border-[#361c21] overflow-hidden">
+                          {['P', 'L', 'A', 'E'].map((code) => (
+                            <button
+                              key={code}
+                              onClick={() => {
+                                setAttStatus((prev) => ({ ...prev, [s.id]: code }));
+                                setAttSaved(false);
+                              }}
+                              className={`px-2.5 py-1 text-[11px] font-semibold transition ${
+                                attStatus[s.id] === code
+                                  ? code === 'P'
+                                    ? 'bg-[#2bb673] text-[#0d1f16]'
+                                    : code === 'A'
+                                    ? 'bg-[#a41d24] text-white'
+                                    : 'bg-[#e8b954] text-[#261a05]'
+                                  : 'bg-[#190d10] text-[#a68589] hover:text-white'
+                              }`}
+                            >
+                              {code}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="px-2.5 py-1 rounded-full bg-[#102e20] text-[#2bb673] text-xs font-medium">
+                          {attStatus[s.id] === 'P' ? 'Present' : attStatus[s.id] === 'L' ? 'Late' : attStatus[s.id] === 'A' ? 'Absent' : 'Excused'}
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 text-right text-[#e4cdd0]">{s.rate14}</td>
                   </tr>
